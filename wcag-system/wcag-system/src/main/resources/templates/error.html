@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Erro - Sistema WCAG</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Gerenciamento WCAG</h1>
+        <nav>
+            <a th:href="@{/wcag}">Regras WCAG</a>
+            <a th:href="@{/snippets}">Trechos de Código</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="alert alert-error">
+            <strong>Erro:</strong>
+            <span th:text="${errorMessage}">Ocorreu um erro.</span>
+        </div>
+        <a class="btn" th:href="@{/}">Voltar ao Início</a>
+    </main>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${rule.id != null} ? 'Editar Regra WCAG' : 'Nova Regra WCAG'">Regra WCAG</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Gerenciamento WCAG</h1>
+        <nav>
+            <a th:href="@{/wcag}">Regras WCAG</a>
+            <a th:href="@{/snippets}">Trechos de Código</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2 th:text="${rule.id != null} ? 'Editar Regra WCAG' : 'Nova Regra WCAG'">Regra WCAG</h2>
+
+        <form th:action="${rule.id != null} ? @{/wcag/{id}/update(id=${rule.id})} : @{/wcag}"
+              th:object="${rule}" method="post">
+
+            <div class="form-group">
+                <label for="criterionNumber">Número do Critério <span class="required">*</span></label>
+                <input type="text" id="criterionNumber" th:field="*{criterionNumber}"
+                       placeholder="Ex: 1.1.1">
+                <span class="error" th:if="${#fields.hasErrors('criterionNumber')}"
+                      th:errors="*{criterionNumber}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="title">Título <span class="required">*</span></label>
+                <input type="text" id="title" th:field="*{title}"
+                       placeholder="Título da regra">
+                <span class="error" th:if="${#fields.hasErrors('title')}"
+                      th:errors="*{title}"></span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="level">Nível <span class="required">*</span></label>
+                    <select id="level" th:field="*{level}">
+                        <option value="">Selecione...</option>
+                        <option th:each="lvl : ${levels}"
+                                th:value="${lvl}"
+                                th:text="${lvl.label}">
+                        </option>
+                    </select>
+                    <span class="error" th:if="${#fields.hasErrors('level')}"
+                          th:errors="*{level}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="principle">Princípio <span class="required">*</span></label>
+                    <select id="principle" th:field="*{principle}">
+                        <option value="">Selecione...</option>
+                        <option th:each="p : ${principles}"
+                                th:value="${p}"
+                                th:text="${p.label}">
+                        </option>
+                    </select>
+                    <span class="error" th:if="${#fields.hasErrors('principle')}"
+                          th:errors="*{principle}"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="guideline">Diretriz <span class="required">*</span></label>
+                <input type="text" id="guideline" th:field="*{guideline}"
+                       placeholder="Ex: Alternativas em Texto">
+                <span class="error" th:if="${#fields.hasErrors('guideline')}"
+                      th:errors="*{guideline}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Descrição</label>
+                <textarea id="description" th:field="*{description}" rows="4"
+                          placeholder="Descrição detalhada da regra..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="howToMeet">Como Cumprir</label>
+                <textarea id="howToMeet" th:field="*{howToMeet}" rows="4"
+                          placeholder="Orientações de como cumprir este critério..."></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Salvar</button>
+                <a class="btn" th:href="@{/wcag}">Cancelar</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Regras WCAG</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Gerenciamento WCAG</h1>
+        <nav>
+            <a th:href="@{/wcag}">Regras WCAG</a>
+            <a th:href="@{/snippets}">Trechos de Código</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <h2>Regras WCAG</h2>
+            <a class="btn btn-primary" th:href="@{/wcag/new}">+ Nova Regra</a>
+        </div>
+
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+        <div th:if="${rules.empty}" class="empty-state">
+            <p>Nenhuma regra cadastrada. <a th:href="@{/wcag/new}">Cadastre a primeira.</a></p>
+        </div>
+
+        <table th:unless="${rules.empty}">
+            <thead>
+                <tr>
+                    <th>Critério</th>
+                    <th>Título</th>
+                    <th>Nível</th>
+                    <th>Princípio</th>
+                    <th>Diretriz</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="rule : ${rules}">
+                    <td th:text="${rule.criterionNumber}"></td>
+                    <td th:text="${rule.title}"></td>
+                    <td>
+                        <span class="badge"
+                              th:text="${rule.level.label}"
+                              th:classappend="${rule.level.name() == 'A'} ? 'badge-a' : (${rule.level.name() == 'AA'} ? 'badge-aa' : 'badge-aaa')">
+                        </span>
+                    </td>
+                    <td th:text="${rule.principle.label}"></td>
+                    <td th:text="${rule.guideline}"></td>
+                    <td class="actions">
+                        <a class="btn btn-sm" th:href="@{/wcag/{id}/edit(id=${rule.id})}">Editar</a>
+                        <form th:action="@{/wcag/{id}/delete(id=${rule.id})}" method="post"
+                              onsubmit="return confirm('Deseja excluir esta regra?')">
+                            <button class="btn btn-sm btn-danger" type="submit">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

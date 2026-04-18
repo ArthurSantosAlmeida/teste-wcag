@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema WCAG</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Gerenciamento WCAG</h1>
+        <nav>
+            <a th:href="@{/wcag}">Regras WCAG</a>
+            <a th:href="@{/snippets}">Trechos de Código</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Bem-vindo</h2>
+        <p>Selecione uma opção para gerenciar:</p>
+        <div class="card-grid">
+            <div class="card">
+                <h3>Regras WCAG</h3>
+                <p>Gerencie critérios de acessibilidade com níveis A, AA e AAA e os quatro princípios: Perceptível, Operável, Compreensível e Robusto.</p>
+                <a class="btn" th:href="@{/wcag}">Acessar</a>
+            </div>
+            <div class="card">
+                <h3>Trechos de Código</h3>
+                <p>Cadastre exemplos de código associados às regras WCAG, com suporte a diversas linguagens de programação.</p>
+                <a class="btn" th:href="@{/snippets}">Acessar</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

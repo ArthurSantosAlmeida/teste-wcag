@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Trechos de Código</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Gerenciamento WCAG</h1>
+        <nav>
+            <a th:href="@{/wcag}">Regras WCAG</a>
+            <a th:href="@{/snippets}">Trechos de Código</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <h2>Trechos de Código</h2>
+            <a class="btn btn-primary" th:href="@{/snippets/new}">+ Novo Trecho</a>
+        </div>
+
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+        <div th:if="${snippets.empty}" class="empty-state">
+            <p>Nenhum trecho cadastrado. <a th:href="@{/snippets/new}">Cadastre o primeiro.</a></p>
+        </div>
+
+        <table th:unless="${snippets.empty}">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Linguagem</th>
+                    <th>Regra WCAG</th>
+                    <th>Descrição</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="snippet : ${snippets}">
+                    <td th:text="${snippet.title}"></td>
+                    <td>
+                        <span class="badge badge-lang" th:text="${snippet.language}"></span>
+                    </td>
+                    <td>
+                        <span th:if="${snippet.wcagRuleId != null}"
+                              th:text="${snippet.wcagRuleCriterion + ' - ' + snippet.wcagRuleTitle}">
+                        </span>
+                        <span th:unless="${snippet.wcagRuleId != null}" class="text-muted">—</span>
+                    </td>
+                    <td th:text="${#strings.abbreviate(snippet.description ?: '—', 60)}"></td>
+                    <td class="actions">
+                        <a class="btn btn-sm" th:href="@{/snippets/{id}/edit(id=${snippet.id})}">Editar</a>
+                        <form th:action="@{/snippets/{id}/delete(id=${snippet.id})}" method="post"
+                              onsubmit="return confirm('Deseja excluir este trecho?')">
+                            <button class="btn btn-sm btn-danger" type="submit">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>
